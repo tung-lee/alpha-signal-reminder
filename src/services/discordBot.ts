@@ -58,6 +58,27 @@ client.on('messageCreate', async (message) => {
     return;
   }
 
+  // Per-channel filter: allowed_users + link required
+  if (channel.allowed_users) {
+    const iconUrl = message.embeds[0]?.author?.iconURL ?? '';
+    const embedUserId = iconUrl.match(/avatars\/(\d+)\//)?.[1];
+    const allText = [
+      message.content,
+      ...message.embeds.flatMap(e => [e.title, e.description, ...e.fields.map(f => f.value)]),
+    ].filter(Boolean).join(' ');
+    const hasLink = /https?:\/\/\S+/.test(allText);
+
+    if (!embedUserId || !channel.allowed_users.includes(embedUserId)) {
+      logger.debug({ channel: channel.name, embedUserId }, 'Skipped — author not in allowed_users');
+      return;
+    }
+    if (!hasLink) {
+      logger.debug({ channel: channel.name }, 'Skipped — no link in message');
+      return;
+    }
+    logger.info({ channel: channel.name, embedUserId }, 'Allowed user + link detected — triggering call');
+  }
+
   cooldown.reset();
   logger.info(
     { channel: channel.name, caller: caller.id, author: message.author.tag },

@@ -16,5 +16,11 @@
     "sip_username": "early",
     "sip_password": "jhhq.hvFAJFWG4z",
     "sip_domain": "iptel.org"
+  },
+  {
+    "id": "nft",
+    "sip_username": "nft",
+    "sip_password": "h4g#TQ!ufS#hxuc",
+    "sip_domain": "iptel.org"
   }
 ]

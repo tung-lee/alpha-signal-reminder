@@ -10,6 +10,8 @@ export interface DiscordChannel {
   name: string;
   caller: string;
   cooldown_ms: number;
+  // Optional filter: only trigger when embed author's user ID is in this list AND message contains a link
+  allowed_users?: string[];
 }
 
 export interface DiscordEntry {

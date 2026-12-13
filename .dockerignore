@@ -1,0 +1,13 @@
+node_modules
+dist
+.env
+.env.*
+callers.json
+sources.json
+*.log
+.git
+.github
+scripts
+plans
+docs
+README.md
